@@ -1,0 +1,1 @@
+{"name":"playforge-ai-content-engine","version":"1.0.0","private":true,"type":"module","description":"A microgame generation and evaluation portfolio project by Satyam Yadav","scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs"},"engines":{"node":">=18"}}

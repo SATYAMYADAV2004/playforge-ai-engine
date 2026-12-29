@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+.dev.vars
+.openai/
+*.log
+playforge-experiment*.json
+playforge-local-feedback*.json
+.DS_Store
