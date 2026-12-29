@@ -4,6 +4,12 @@
 
 Play trivia, logic puzzles and riddles in an original microgame feed; generate new games with Gemini, reject malformed content, and measure prompt quality with reproducible paired tests.
 
+## Live benchmark
+
+[Play the demo](https://playforge-satyam-engine.beefymirth512.chatgpt.site/) · [Read the benchmark](BENCHMARK.md)
+
+In 100 Gemini requests across eight repeated topic settings, the simple prompt produced 3 structurally valid games in 50 attempts. The guided prompt with schema enforcement produced 43 in 50. These counts include eight HTTP 503 failures across both arms. Factual accuracy was not assessed.
+
 ## Quick start
 
 Requires Node.js 18 or newer; no dependencies, installation, database, or API key needed for the offline demo.
@@ -25,7 +31,7 @@ The static `dist/` directory can also be served by GitHub Pages or a static host
 5. In Evaluation lab choose Live Gemini, select 3/5/8 paired topics, run and export the JSON. The key is not included in exports.
 6. Clear the key afterwards and revoke it if exposed. Free tier and model availability vary.
 
-The browser sends the entered key directly to Google's Gemini REST API over HTTPS using the x-goog-api-key header; the key lives only in page memory and is never persisted in localStorage or source. **This is a private, bring-your-own-key demo, not a production key management pattern.** Browser keys can be observed in devtools or by extensions. For public production use, route Gemini requests via an authenticated, rate-limited server with a secret environment variable and a restricted key. Never put a shared API secret in frontend source. Google reference: https://ai.google.dev/gemini-api/docs/structured-output and https://ai.google.dev/gemini-api/docs/api-key .
+The browser sends the entered key directly to Google's Gemini REST API over HTTPS using the x-goog-api-key header; the key lives only in page memory and is never persisted in localStorage or source. **This is a public, bring-your-own-key demo, not a production key management pattern.** Browser keys can be observed in devtools or by extensions. For public production use, route Gemini requests via an authenticated, rate-limited server with a secret environment variable and a restricted key. Never put a shared API secret in frontend source. Google reference: https://ai.google.dev/gemini-api/docs/structured-output and https://ai.google.dev/gemini-api/docs/api-key .
 
 ## Architecture
 
@@ -45,7 +51,7 @@ Each pair uses exactly the same topic, type, difficulty, temperature (0.3), requ
 ### Evidence categories
 
 - **Authored fixture:** 12 handcrafted games plus 8 paired test examples with deliberate defects in the baseline. The fixture test can demonstrate the validator catching errors; it cannot show an LLM improvement.
-- **Live Gemini:** actual responses, measured checks and request latency, only after successful API calls. No live credentials were supplied during development; no live results are claimed. API path is tested against a mocked transport.
+- **Live Gemini:** actual responses, measured checks and request latency, only after successful API calls. The benchmark reports live calls separately from mocked unit tests.
 - **Browser interactions:** actual local interactions, no fabricated players or traffic. Accuracy uses submitted answers; skip events represent unplayed forward navigation. Latest vote per game counts toward visible totals. Local storage is per browser and can be reset/exported.
 - **Test suite:** deterministic unit tests run with Node; tests do not establish factual accuracy or real network availability.
 
@@ -66,4 +72,4 @@ All 10 Node tests passed. The Gemini request test uses a mock response. All 12 s
 | Baseline fixtures | 3 | 5 |
 | Improved fixtures | 8 | 0 |
 
-The five deliberately introduced errors were a duplicate choice, an invalid index, a short explanation, an unsupported game type and a missing choice. This exercise tests the validator only. No live model performance has been measured.
+The five deliberately introduced errors were a duplicate choice, an invalid index, a short explanation, an unsupported game type and a missing choice. This exercise tests the validator only. See the live benchmark above for measured Gemini results.
